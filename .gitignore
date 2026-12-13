@@ -4,3 +4,11 @@ target/
 *.iml
 .DS_Store
 *.log
+
+# Maven & IDE extras
+target/
+.idea/
+*.iml
+.env
+*.log
+.DS_Store
