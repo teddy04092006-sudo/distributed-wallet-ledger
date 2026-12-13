@@ -207,3 +207,5 @@ docker-compose up -d
 # 3. Run the Spring Boot application
 ./mvnw spring-boot:run
 ```
+
+[![CI](https://github.com/teddy04092006-sudo/distributed-wallet-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/teddy04092006-sudo/distributed-wallet-ledger/actions/workflows/ci.yml)
