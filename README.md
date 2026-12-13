@@ -187,3 +187,10 @@ On first startup, `DataSeeder` creates **5 wallets (10,000,000 VND each)**, samp
 - `REF-DEP-004`: `AMOUNT_MISMATCH` (Ledger `10,000,000 VND` vs Bank `9,850,000 VND`)
 - `REF-DEP-005`: `MISSING_RECORD` (Present in Ledger, missing in Bank Statement)
 - `BANK-ORPHAN-006`: `MISSING_RECORD` (Present in Bank Statement, missing in Ledger)
+
+## Architecture Overview
+
+Built on **Java 21** and **Spring Boot 3.4** with **PostgreSQL** and **Redis**:
+- **Idempotency Layer**: `X-Idempotency-Key` enforced via Redis distributed locks and PostgreSQL unique constraints.
+- **Concurrency & Deadlock Prevention**: `@Transactional(isolation = Isolation.REPEATABLE_READ)` with pessimistic row locks (`SELECT ... FOR UPDATE`) acquired in deterministic ascending `walletId` order.
+- **Double-Entry Ledger & Reconciliation**: Immutable `DEBIT`/`CREDIT` entries paired with an automated bank statement reconciliation engine.
